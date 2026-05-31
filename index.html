@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Micro Server Q670 – Infografía</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --panel: #111827;
+    --panel2: #0f1623;
+    --border: #1e2d45;
+    --accent: #0ea5e9;
+    --accent2: #38bdf8;
+    --accent3: #f59e0b;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --green: #22c55e;
+    --red: #ef4444;
+    --purple: #a78bfa;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Barlow', sans-serif;
+    min-height: 100vh;
+    padding: 32px 24px;
+  }
+
+  .page {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 18px;
+    margin-bottom: 28px;
+    gap: 16px;
+  }
+
+  .header-left h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 2.6rem;
+    font-weight: 800;
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #fff;
+  }
+
+  .header-left h1 span { color: var(--accent); }
+
+  .header-left p {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 4px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .badge {
+    background: var(--accent);
+    color: #000;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+
+  /* ── GRID LAYOUT ── */
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px;
+  }
+
+  .span2 { grid-column: span 2; }
+  .span3 { grid-column: span 3; }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 18px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--accent);
+  }
+
+  .card.amber::before { background: var(--accent3); }
+  .card.green::before  { background: var(--green); }
+  .card.purple::before { background: var(--purple); }
+  .card.red::before    { background: var(--red); }
+
+  .card-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .card-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--accent2);
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+
+  .card.amber .card-title { color: var(--accent3); }
+  .card.green  .card-title { color: var(--green); }
+  .card.purple .card-title { color: var(--purple); }
+  .card.red    .card-title { color: #fca5a5; }
+
+  /* ── SPEC ROW ── */
+  .spec { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 5px 0; border-bottom: 1px solid var(--border); }
+  .spec:last-child { border-bottom: none; }
+  .spec-key   { font-size: 0.78rem; color: var(--muted); flex-shrink: 0; }
+  .spec-val   { font-size: 0.82rem; font-weight: 600; color: var(--text); text-align: right; }
+  .spec-val.hi { color: var(--accent2); }
+  .spec-val.am { color: var(--accent3); }
+  .spec-val.gr { color: var(--green); }
+
+  /* ── ICON CHIP ── */
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .chip {
+    background: #1a2744;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 3px 9px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--accent2);
+    letter-spacing: 0.5px;
+  }
+  .chip.am { background: #2a1f0a; border-color: #713f12; color: var(--accent3); }
+  .chip.gr { background: #0a2a14; border-color: #14532d; color: var(--green); }
+  .chip.pu { background: #1e1440; border-color: #4c1d95; color: var(--purple); }
+
+  /* ── RAID TABLE ── */
+  .raid-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .raid-item {
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 10px 12px;
+    text-align: center;
+  }
+
+  .raid-item .raid-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .raid-item .raid-name {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin: 3px 0;
+  }
+
+  .raid-item .raid-desc {
+    font-size: 0.7rem;
+    color: var(--muted);
+    line-height: 1.3;
+  }
+
+  /* ── STORAGE VISUAL ── */
+  .storage-bar { margin-top: 12px; }
+  .bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .bar-label { font-size: 0.73rem; color: var(--muted); width: 90px; flex-shrink: 0; }
+  .bar-track { flex: 1; height: 8px; background: var(--panel2); border-radius: 4px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 4px; }
+  .bar-amt { font-size: 0.72rem; font-weight: 700; color: var(--text); width: 50px; text-align: right; flex-shrink: 0; }
+
+  /* ── POWER METERS ── */
+  .power-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; margin-top: 10px; }
+  .power-item { text-align: center; }
+  .power-val {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.6rem; font-weight: 800; line-height: 1;
+    color: var(--accent3);
+  }
+  .power-val span { font-size: 0.85rem; }
+  .power-lbl { font-size: 0.65rem; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; margin-top: 2px; }
+
+  /* ── SUMMARY BANNER ── */
+  .summary {
+    background: linear-gradient(135deg, #0c1a2e 0%, #0a1628 60%, #0d1f38 100%);
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    padding: 22px 28px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 20px;
+    align-items: center;
+  }
+
+  .summary-quote {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.5;
+    border-left: 3px solid var(--accent);
+    padding-left: 16px;
+  }
+
+  .summary-pills { display: flex; flex-direction: column; gap: 6px; }
+  .summary-pill {
+    background: var(--accent);
+    color: #000;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 3px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-align: center;
+  }
+  .summary-pill.am { background: var(--accent3); }
+  .summary-pill.gr { background: var(--green); }
+
+  /* ── USE CASES ── */
+  .use-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; margin-top: 10px; }
+  .use-item {
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 8px 10px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text);
+    text-align: center;
+    line-height: 1.3;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 4px 0 10px;
+  }
+
+  .section-header {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-left">
+      <h1>Micro <span>Server</span> Q670</h1>
+      <p>Plataforma empresarial · 14th Gen Intel · Windows Server 2022</p>
+    </div>
+    <div style="display:flex;gap:8px;flex-direction:column;align-items:flex-end">
+      <div class="badge">Operación 24/7</div>
+      <div class="badge" style="background:var(--accent3)">Listo para PyMES</div>
+    </div>
+  </div>
+
+  <!-- ROW 1 -->
+  <div class="grid" style="margin-bottom:14px">
+
+    <!-- CHASIS -->
+    <div class="card">
+      <div class="card-label">Chasis</div>
+      <div class="card-title">ASUS Prime AP201<br>Mesh Black</div>
+      <div class="spec"><span class="spec-key">Formato</span><span class="spec-val">MicroATX</span></div>
+      <div class="spec"><span class="spec-key">Diseño</span><span class="spec-val hi">High Airflow Mesh</span></div>
+      <div class="spec"><span class="spec-key">Operación</span><span class="spec-val gr">24/7 Continua</span></div>
+      <div class="spec"><span class="spec-key">Perfil</span><span class="spec-val">Compacto Profesional</span></div>
+    </div>
+
+    <!-- CPU -->
+    <div class="card amber">
+      <div class="card-label">Procesador</div>
+      <div class="card-title">Intel Core i5-14400</div>
+      <div class="spec"><span class="spec-key">Núcleos</span><span class="spec-val am">10</span></div>
+      <div class="spec"><span class="spec-key">Hilos</span><span class="spec-val am">16</span></div>
+      <div class="spec"><span class="spec-key">TDP Base</span><span class="spec-val">65W</span></div>
+      <div class="spec"><span class="spec-key">Arquitectura</span><span class="spec-val">Híbrida Intel</span></div>
+      <div class="chips" style="margin-top:10px">
+        <span class="chip am">Virtualización</span>
+        <span class="chip am">Active Directory</span>
+        <span class="chip am">Multitarea</span>
+      </div>
+    </div>
+
+    <!-- MOTHERBOARD -->
+    <div class="card purple">
+      <div class="card-label">Motherboard</div>
+      <div class="card-title">ASUS PRO Q670M-C-CSM</div>
+      <div class="spec"><span class="spec-key">Chipset</span><span class="spec-val">Intel Q670</span></div>
+      <div class="spec"><span class="spec-key">Puertos SATA</span><span class="spec-val">4</span></div>
+      <div class="spec"><span class="spec-key">Slots M.2 NVMe</span><span class="spec-val">2</span></div>
+      <div class="spec"><span class="spec-key">Slots RAM</span><span class="spec-val">4</span></div>
+      <div class="spec"><span class="spec-key">PCIe</span><span class="spec-val">Gen 4</span></div>
+      <div class="chips">
+        <span class="chip pu">Intel RST</span>
+        <span class="chip pu">Win Server 2022</span>
+        <span class="chip pu">2.5GbE</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ROW 2 -->
+  <div class="grid" style="margin-bottom:14px">
+
+    <!-- RAM -->
+    <div class="card green">
+      <div class="card-label">Memoria RAM</div>
+      <div class="card-title">64 GB DDR5</div>
+      <div class="spec"><span class="spec-key">Módulos</span><span class="spec-val">4 × 16GB ADATA</span></div>
+      <div class="spec"><span class="spec-key">Tipo</span><span class="spec-val">DDR5 U-DIMM</span></div>
+      <div class="spec"><span class="spec-key">Freq. Nominal</span><span class="spec-val gr">4800 MT/s</span></div>
+      <div class="spec"><span class="spec-key">Freq. Actual</span><span class="spec-val">4200 MHz</span></div>
+      <div class="spec"><span class="spec-key">Voltaje</span><span class="spec-val">1.1V · CL40</span></div>
+      <div class="spec"><span class="spec-key">Máx. Soportado</span><span class="spec-val gr">192 GB</span></div>
+    </div>
+
+    <!-- STORAGE -->
+    <div class="card span2">
+      <div class="card-label">Almacenamiento</div>
+      <div class="card-title">Configuración Actual + Expansión</div>
+
+      <div class="storage-bar">
+        <div class="bar-row">
+          <span class="bar-label">SSD NVMe Gen4</span>
+          <div class="bar-track"><div class="bar-fill" style="width:22%;background:var(--accent)"></div></div>
+          <span class="bar-amt">256 GB</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">HDD WD Purple</span>
+          <div class="bar-track"><div class="bar-fill" style="width:40%;background:var(--accent3)"></div></div>
+          <span class="bar-amt">1 TB</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Exp. SATA libre</span>
+          <div class="bar-track"><div class="bar-fill" style="width:70%;background:#1e3a5f;border:1px dashed var(--muted)"></div></div>
+          <span class="bar-amt">+3 discos</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Slot NVMe libre</span>
+          <div class="bar-track"><div class="bar-fill" style="width:15%;background:#1e3a5f;border:1px dashed var(--muted)"></div></div>
+          <span class="bar-amt">+1 slot</span>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+        <span class="chip">SK Hynix NVMe – OS</span>
+        <span class="chip am">WD Purple – Videovigilancia 24/7</span>
+        <span class="chip gr">3× SATA disponible</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ROW 3: RAID -->
+  <div class="grid" style="margin-bottom:14px">
+    <div class="card span3 red">
+      <div class="card-label">Tecnología RAID · Intel Rapid Storage Technology (RST)</div>
+      <div class="card-title">Modos de Redundancia Soportados</div>
+      <div class="raid-grid">
+        <div class="raid-item">
+          <div class="raid-num">0</div>
+          <div class="raid-name">Striping</div>
+          <div class="raid-desc">Mayor velocidad · Distribución de datos · Sin redundancia</div>
+        </div>
+        <div class="raid-item">
+          <div class="raid-num">1</div>
+          <div class="raid-name">Mirror</div>
+          <div class="raid-desc">Copia espejo · Alta seguridad · Tolerancia a fallos</div>
+        </div>
+        <div class="raid-item">
+          <div class="raid-num">5</div>
+          <div class="raid-name">Paridad</div>
+          <div class="raid-desc">Balance capacidad/seguridad · Mínimo 3 discos · Recuperación ante fallo</div>
+        </div>
+        <div class="raid-item">
+          <div class="raid-num">10</div>
+          <div class="raid-name">Mirror+Stripe</div>
+          <div class="raid-desc">Máximo rendimiento y seguridad · Ideal entornos críticos</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROW 4: POWER + OS -->
+  <div class="grid" style="margin-bottom:14px">
+
+    <!-- FUENTE -->
+    <div class="card amber">
+      <div class="card-label">Fuente de Poder</div>
+      <div class="card-title">ASUS Prime 650B</div>
+      <div class="spec"><span class="spec-key">Potencia</span><span class="spec-val am">650W</span></div>
+      <div class="spec"><span class="spec-key">Certificación</span><span class="spec-val am">80 Plus Bronze</span></div>
+      <div class="divider"></div>
+      <div class="section-header" style="color:var(--accent3)">Consumo estimado</div>
+      <div class="power-grid">
+        <div class="power-item">
+          <div class="power-val" style="color:var(--green)">45<span>W</span></div>
+          <div class="power-lbl">Reposo</div>
+        </div>
+        <div class="power-item">
+          <div class="power-val">130<span>W</span></div>
+          <div class="power-lbl">Normal</div>
+        </div>
+        <div class="power-item">
+          <div class="power-val">220<span>W</span></div>
+          <div class="power-lbl">Carga Alta</div>
+        </div>
+        <div class="power-item">
+          <div class="power-val" style="color:var(--accent2)">100<span>W</span></div>
+          <div class="power-lbl">Prom. 24/7</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- OS -->
+    <div class="card">
+      <div class="card-label">Sistema Operativo</div>
+      <div class="card-title">Windows Server 2022<br>Standard</div>
+      <div class="chips">
+        <span class="chip">Active Directory</span>
+        <span class="chip">Hyper-V</span>
+        <span class="chip">File Server</span>
+        <span class="chip">Domain Controller</span>
+        <span class="chip">Print Server</span>
+        <span class="chip">Backup Server</span>
+      </div>
+    </div>
+
+    <!-- CASOS DE USO -->
+    <div class="card green">
+      <div class="card-label">Casos de Uso</div>
+      <div class="card-title">Aplicaciones Empresariales</div>
+      <div class="use-grid">
+        <div class="use-item">Servidor de Archivos</div>
+        <div class="use-item">Cámaras IP / NVR</div>
+        <div class="use-item">Virtualización Ligera</div>
+        <div class="use-item">Redes PyMES</div>
+        <div class="use-item">Backup Centralizado</div>
+        <div class="use-item">Impresión</div>
+        <div class="use-item">Apps Empresariales</div>
+        <div class="use-item">Almacén Central</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SUMMARY BANNER -->
+  <div class="summary">
+    <div class="summary-quote">
+      Plataforma Intel Q670 empresarial · Core i5-14400 · 64GB DDR5 · NVMe Gen4 · RAID via Intel RST ·
+      Windows Server 2022 · Expansión hasta 192GB RAM y 4 discos adicionales · Diseñado para operación continua 24/7
+      con bajo consumo y alto rendimiento para infraestructura empresarial y PyMES.
+    </div>
+    <div class="summary-pills">
+      <div class="summary-pill">64 GB DDR5</div>
+      <div class="summary-pill am">i5-14400 · 10C/16T</div>
+      <div class="summary-pill gr">NVMe Gen4 + RAID</div>
+      <div class="summary-pill">Win Server 2022</div>
+      <div class="summary-pill am">Bajo Consumo</div>
+      <div class="summary-pill gr">24/7 Ready</div>
+    </div>
+  </div>
+
+  <div class="footer" style="margin-top:16px">
+    Micro Server Q670 &nbsp;·&nbsp; 14th Gen Intel &nbsp;·&nbsp; Especificaciones Técnicas
+  </div>
+
+</div>
+</body>
+</html>
